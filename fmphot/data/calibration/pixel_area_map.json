@@ -1,0 +1,8 @@
+{
+  "description": "Identity pixel-area map (no PAM correction). Replaces a 1 MB FITS of all ones.",
+  "instrument": "irac",
+  "naxis": [256, 256],
+  "fill": 1.0,
+  "dtype": "float64",
+  "unit": "pixel area relative to the reference pixel"
+}
