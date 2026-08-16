@@ -1,0 +1,118 @@
+{
+  "description": "Packaged calibration and PSF/PRF products for fmphot.",
+  "irac_prfs": [
+    {
+      "channel": 1,
+      "version": 0,
+      "oversample": 5,
+      "type": "full",
+      "spatial": false,
+      "path": "irac/prf/ch1/os5_v0.fits",
+      "note": "Early 5x-oversampled IRAC Ch1 PRF (125 px)."
+    },
+    {
+      "channel": 1,
+      "version": 1,
+      "oversample": 5,
+      "type": "full",
+      "spatial": false,
+      "path": "irac/prf/ch1/os5_v1.fits",
+      "note": "IRAC Ch1 PRF v1 (125 px)."
+    },
+    {
+      "channel": 1,
+      "version": 2,
+      "oversample": 5,
+      "type": "full",
+      "spatial": false,
+      "grid": "0.80x33",
+      "path": "irac/prf/ch1/os5_v2.fits",
+      "note": "Full-grid IRAC Ch1 PRF (1241 px)."
+    },
+    {
+      "channel": 1,
+      "version": 4,
+      "oversample": 5,
+      "type": "cutout",
+      "spatial": false,
+      "grid": "0.80x33",
+      "path": "irac/prf/ch1/os5_v4.fits",
+      "note": "256-px cutout IRAC Ch1 PRF."
+    },
+    {
+      "channel": 1,
+      "version": 5,
+      "oversample": 5,
+      "type": "base",
+      "spatial": true,
+      "grid": "0.80x33",
+      "path": "irac/prf/ch1/os5_v5_base.fits",
+      "dx": "irac/prf/ch1/os5_v5_dx.fits",
+      "dy": "irac/prf/ch1/os5_v5_dy.fits",
+      "note": "Spatially varying Ch1 PRF: base + dP/dx + dP/dy."
+    },
+    {
+      "channel": 2,
+      "version": 0,
+      "oversample": 5,
+      "type": "full",
+      "spatial": false,
+      "path": "irac/prf/ch2/os5_v0.fits",
+      "note": "Early 5x-oversampled IRAC Ch2 PRF (225 px)."
+    },
+    {
+      "channel": 2,
+      "version": 1,
+      "oversample": 5,
+      "type": "cutout",
+      "spatial": false,
+      "grid": "1.00x30",
+      "path": "irac/prf/ch2/os5_v1.fits",
+      "note": "256-px cutout IRAC Ch2 PRF v1."
+    },
+    {
+      "channel": 2,
+      "version": 2,
+      "oversample": 5,
+      "type": "full",
+      "spatial": false,
+      "grid": "0.80x33",
+      "path": "irac/prf/ch2/os5_v2.fits",
+      "note": "Full-grid IRAC Ch2 PRF (1281 px)."
+    },
+    {
+      "channel": 2,
+      "version": 4,
+      "oversample": 5,
+      "type": "cutout",
+      "spatial": false,
+      "grid": "0.80x33",
+      "path": "irac/prf/ch2/os5_v4.fits",
+      "note": "256-px cutout IRAC Ch2 PRF."
+    },
+    {
+      "channel": 2,
+      "version": 5,
+      "oversample": 5,
+      "type": "base",
+      "spatial": true,
+      "grid": "0.80x33",
+      "path": "irac/prf/ch2/os5_v5_base.fits",
+      "dx": "irac/prf/ch2/os5_v5_dx.fits",
+      "dy": "irac/prf/ch2/os5_v5_dy.fits",
+      "note": "Spatially varying Ch2 PRF: base + dP/dx + dP/dy."
+    }
+  ],
+  "nircam_psfs": [
+    {
+      "filter": "f200w",
+      "oversample": 5,
+      "path": "nircam/psf/f200w.fits",
+      "note": "WebbPSF NIRCam F200W model (oversampled + detector-sampled HDUs)."
+    }
+  ],
+  "calibration": {
+    "pixel_area_map": "calibration/pixel_area_map.json",
+    "bad_pixels": "calibration/bad_pixels.txt"
+  }
+}

@@ -1,0 +1,5 @@
+# Extra bad pixels, one per line: x y
+# Coordinates are 1-indexed detector pixels (FITS convention).
+# An empty list means the DQ extension is the only mask.
+# Example:
+# 12 44

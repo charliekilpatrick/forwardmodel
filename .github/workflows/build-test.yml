@@ -1,0 +1,65 @@
+name: Build and Test
+
+on:
+  push:
+    branches: [main, master, dev]
+  pull_request:
+    branches: [main, master, dev]
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install package
+        run: python -m pip install -e ".[test]"
+
+      - name: Check imports and entry points
+        run: |
+          python -c "import fmphot; print(fmphot.__version__)"
+          command -v fmphot
+          command -v fmphot-download
+          command -v fmphot-clean
+
+      - name: Build sdist and wheel
+        run: |
+          python -m pip install build==1.5.0
+          python -m build
+
+      - name: Install from wheel
+        run: |
+          python -m pip uninstall -y fmphot
+          python -m pip install dist/*.whl
+          python -c "import fmphot; from fmphot.data import get_prf, data_dir; print(fmphot.__version__, data_dir, get_prf(2, 5))"
+
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install package with test extras
+        run: python -m pip install -e ".[test]"
+
+      - name: Run tests
+        run: python -m pytest -q
